@@ -1,0 +1,10 @@
+import {ensureSigningIdentity,buildWebApk} from './build.mjs';
+import {mkdtemp,mkdir,writeFile,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';import {join} from 'node:path';import assert from 'node:assert/strict';
+const root=await mkdtemp(join(tmpdir(),'poke-signing-regression-'));const folder=join(root,'identity');
+const identities=await Promise.all(Array.from({length:12},()=>ensureSigningIdentity(folder)));
+for(const identity of identities)assert.deepEqual(identity,identities[0]);
+const before=await readFile(identities[0].key);await ensureSigningIdentity(folder);assert.deepEqual(await readFile(identities[0].key),before);
+const site=join(root,'site');await mkdir(site);await writeFile(join(site,'index.html'),'<h1>APK signing regression</h1>');
+const out=join(root,'test.apk');await buildWebApk({site,out,...identities[0],applicationId:'com.poke.signingtest',label:'签名测试'});
+console.log(out);

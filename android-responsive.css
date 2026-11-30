@@ -1,0 +1,75 @@
+/* Apply only to the bundled Android WebView, and leave desktop layout unchanged. */
+@media (max-width: 47.999em) {
+  /* AuthenticatedAppLayout uses Mantine AppShell.Navbar, not a portal Drawer.
+     Paint the mobile navbar and its contents white even in the dark theme,
+     and remap the inherited theme tokens so text does not disappear on white. */
+  html[data-poke-android] nav:is(.mantine-AppShell-navbar, .m_45252eee) {
+    --mantine-color-body: #fff;
+    --mantine-color-text: #17212e;
+    --mantine-color-bright: #111827;
+    --mantine-color-dimmed: #535f70;
+    --mantine-color-placeholder: #535f70;
+    --mantine-color-default-color: #17212e;
+    --mantine-color-default: #fff;
+    --mantine-color-default-hover: #f1f4f8;
+    --mantine-color-default-border: #d7dee8;
+    --mantine-color-anchor: #174fa5;
+    --mantine-primary-color-light: #eaf2ff;
+    --mantine-primary-color-light-hover: #dceaff;
+    --mantine-primary-color-light-color: #174fa5;
+    --app-shell-border-color: #d7dee8;
+    color: var(--mantine-color-text);
+    color-scheme: light;
+    background: #fff !important;
+    box-shadow: 4px 0 20px rgb(0 0 0 / 15%);
+  }
+  html[data-poke-android] nav:is(.mantine-AppShell-navbar, .m_45252eee) :is(
+    [data-sidebar-header], [data-sidebar-scroll], [data-sidebar-footer],
+    [data-sidebar-account], [data-safe-area="bottom"]
+  ) {
+    background-color: #fff !important;
+  }
+  /* These original NavLink rules are selected by the global dark theme,
+     not by inherited color-scheme, so match the now-light surface as well. */
+  html[data-poke-android] nav:is(.mantine-AppShell-navbar, .m_45252eee)
+    :is(.mantine-NavLink-root, .m_f0824112):not([data-active]):not([aria-current="page"]):is(:hover, :active) {
+    background-color: #f1f4f8;
+  }
+  html[data-poke-android] [data-testid="narrator-status-bar"] {
+    padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+  }
+  html[data-poke-android] [data-testid="narrator-status-bar-content"] {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 6px;
+    row-gap: 2px;
+    align-items: center;
+    min-width: 0;
+  }
+  html[data-poke-android] [data-poke-mobile-tool-row] {
+    flex: 1 0 100% !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-poke-android] [data-testid="narrator-status-toolbar"] {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  html[data-poke-android] [data-testid="narrator-status-toolbar"] [data-toolbar-leading] {
+    flex: 0 1 auto !important;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-poke-android] [data-testid="narrator-status-toolbar"] [data-toolbar-leading] > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-poke-android] .mantine-Modal-content,
+  html[data-poke-android] .mantine-Drawer-content {
+    min-width: 0;
+    max-width: 100vw;
+    overflow-wrap: anywhere;
+  }
+}

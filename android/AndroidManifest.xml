@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.pokedesktop.mobile" android:versionCode="11008" android:versionName="0.11.0-android.8">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32" />
+ <uses-permission android:name="android.permission.INTERNET" />
+ <application android:label="@string/app_name" android:allowBackup="false" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security" android:extractNativeLibs="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <activity android:name=".AgentActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity android:name=".MainActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+ </application>
+</manifest>
